@@ -1,4 +1,4 @@
-﻿# 과학1 미리보기 서버
+﻿# 과학탐구실 미리보기 서버
 # 이 컴퓨터 안에서만 열리는 작은 웹 서버입니다. (http://localhost:8765)
 # 서버실행.bat 이 이 파일을 실행합니다. 끝내려면 창을 닫으세요.
 param(
@@ -19,7 +19,7 @@ try {
   exit 1
 }
 
-Write-Host "과학1 서버 실행 중: http://localhost:$Port/"
+Write-Host "과학탐구실 서버 실행 중: http://localhost:$Port/"
 Write-Host "이 창을 닫으면 서버가 꺼집니다."
 if ($Open) { Start-Process "http://localhost:$Port/" }
 
