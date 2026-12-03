@@ -1,0 +1,297 @@
+/* =========================================
+   태양계 3D 페이지 전용 스타일
+   style.css, layout.css 다음에 연결합니다.
+   ========================================= */
+
+/* 공통 main 의 가운데 정렬·여백을 끄고 화면 전체를 씁니다 */
+.space-page {
+  max-width: none;
+  padding: 0;
+}
+
+/* 3D 무대: 헤더 아래 화면 높이 전체 */
+.space-stage {
+  position: relative;
+  height: calc(100vh - 80px);
+  height: calc(100dvh - 80px);
+  min-height: 520px;
+  overflow: hidden;
+  background: #000;
+}
+
+.space-canvas,
+.space-canvas canvas,
+.space-label-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.space-canvas canvas {
+  display: block;
+  cursor: grab;
+}
+
+.space-canvas canvas:active {
+  cursor: grabbing;
+}
+
+/* 이름표 층은 클릭을 통과시키고, 이름표 글자만 보이게 */
+.space-label-layer {
+  pointer-events: none;
+}
+
+.space-label {
+  font-size: 0.8rem;
+  color: var(--color-text);
+  background: rgba(5, 6, 10, 0.55);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  white-space: nowrap;
+  text-shadow: 0 0 4px #000;
+}
+
+.space-label--sun {
+  color: var(--color-solar);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+/* 불러오는 중 안내 */
+.space-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-text);
+  background: radial-gradient(ellipse at center, #0b1026, #000 70%);
+  z-index: 5;
+}
+
+.space-loading[hidden] {
+  display: none;
+}
+
+.space-loading-sub {
+  font-size: 0.85rem;
+  color: var(--color-text-sub);
+}
+
+/* 화면 위에 떠 있는 반투명 패널 */
+.space-hud {
+  position: absolute;
+  z-index: 3;
+  background: rgba(16, 19, 27, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(6px);
+  padding: 0.8rem 1rem;
+}
+
+.space-hud--title {
+  top: 1rem;
+  left: 1rem;
+  max-width: 280px;
+}
+
+.space-hud--title h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.space-hud--title p {
+  font-size: 0.8rem;
+  color: var(--color-text-sub);
+}
+
+/* 조작 패널 */
+.space-controls {
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  max-width: 460px;
+  font-size: 0.85rem;
+}
+
+.space-btn {
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+
+.space-btn:hover {
+  border-color: var(--color-main);
+}
+
+.space-btn:focus-visible,
+.space-planet-btn:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}
+
+.space-speed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--color-text-sub);
+}
+
+.space-speed strong {
+  color: var(--color-main);
+}
+
+.space-speed input {
+  width: 140px;
+  accent-color: var(--color-main);
+}
+
+.space-check {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+.space-check input {
+  accent-color: var(--color-main);
+}
+
+/* 천체 정보 창 */
+.space-info {
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  width: min(320px, calc(100% - 2rem));
+  padding: 1.1rem 1.2rem;
+}
+
+.space-info[hidden] {
+  display: none;
+}
+
+.space-info-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.space-info-kind {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--color-main);
+  letter-spacing: 0.05em;
+}
+
+.space-info h3 {
+  font-size: 1.3rem;
+  margin: 0.2rem 0 0.8rem;
+  color: var(--color-solar);
+}
+
+.space-info-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+.space-info-facts dt {
+  color: var(--color-text-sub);
+}
+
+.space-info-desc {
+  font-size: 0.88rem;
+  color: var(--color-text);
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.7rem;
+}
+
+/* 아래쪽 천체 바로 가기 */
+.space-planets {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 2.2rem;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.4rem;
+  max-width: calc(100% - 2rem);
+  overflow-x: auto;
+  padding: 0.4rem;
+  background: rgba(16, 19, 27, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.space-planet-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: var(--color-text-sub);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+
+.space-planet-btn:hover {
+  color: var(--color-text);
+}
+
+.space-planet-btn.is-active {
+  color: #05060a;
+  background: var(--color-main);
+  font-weight: bold;
+}
+
+.space-note {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 0.5rem;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  color: var(--color-text-sub);
+  white-space: nowrap;
+}
+
+/* 좁은 화면 */
+@media (max-width: 760px) {
+  .space-hud--title p {
+    display: none;
+  }
+
+  .space-controls {
+    top: auto;
+    bottom: 5.4rem;
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+    justify-content: center;
+  }
+
+  .space-info {
+    top: 4.5rem;
+    transform: none;
+  }
+
+  .space-note {
+    white-space: normal;
+    text-align: center;
+    width: calc(100% - 2rem);
+  }
+}

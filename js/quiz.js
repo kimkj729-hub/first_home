@@ -64,7 +64,8 @@
     return node;
   }
 
-  function buildCard(q) {
+  // showWhyNow: 목록형은 틀리면 바로 오답 풀이를, 슬라이드형은 결과 화면에서 모아 보여 줍니다
+  function buildCard(q, showWhyNow) {
     const card = el("article", "quiz-card");
     card.appendChild(el("p", "quiz-label", "문제 " + q["번호"]));
     card.appendChild(el("h3", "quiz-question", q["문제"]));
@@ -78,6 +79,7 @@
       btn.type = "button";
       btn.appendChild(el("span", "quiz-mark", marks[i]));
       btn.appendChild(document.createTextNode(q[key]));
+      btn.dataset.no = i + 1;
       if (i + 1 === answer) btn.dataset.correct = "";
       options.appendChild(btn);
     });
@@ -87,8 +89,14 @@
     feedback.hidden = true;
     card.appendChild(feedback);
 
-    setupCard(card, q["해설"]);
+    card.quiz = q; // 결과 화면의 오답 풀이에서 사용
+    setupCard(card, q, showWhyNow);
     return card;
+  }
+
+  // 보기 번호(1~4)로 "③ 수성" 같은 글자를 만듭니다
+  function optionText(q, n) {
+    return ["①", "②", "③", "④"][n - 1] + " " + (q["보기" + n] || "");
   }
 
   /* ---------- 정답 확인 동작 ---------- */
@@ -100,7 +108,8 @@
     scoreEl.textContent = "맞힌 문제 " + correct + " / " + cards.length;
   }
 
-  function setupCard(card, explain) {
+  function setupCard(card, q, showWhyNow) {
+    const explain = q["해설"];
     const options = Array.from(card.querySelectorAll(".quiz-option"));
     const feedback = card.querySelector(".quiz-feedback");
 
@@ -119,13 +128,23 @@
         });
         if (!isCorrect) option.classList.add("is-wrong");
 
+        // 고른 보기 번호 (CSV의 보기1~4 기준)
+        const choice = Number(option.dataset.no);
+        const why = q["오답풀이" + choice];
+
         feedback.textContent = "";
         feedback.appendChild(
           el("strong", isCorrect ? "is-correct" : "is-wrong", isCorrect ? "정답이에요! " : "아쉬워요. ")
         );
+        if (!isCorrect && showWhyNow && why) {
+          feedback.appendChild(document.createTextNode(why + " "));
+          feedback.appendChild(el("br"));
+          feedback.appendChild(el("strong", "", "정답 " + optionText(q, Number(q["정답"])) + ": "));
+        }
         feedback.appendChild(document.createTextNode(explain || ""));
         feedback.hidden = false;
 
+        card.dataset.choice = choice;
         card.dataset.state = isCorrect ? "correct" : "wrong";
         retry.hidden = false;
         updateScore();
@@ -140,6 +159,7 @@
       });
       feedback.hidden = true;
       delete card.dataset.state;
+      delete card.dataset.choice;
       retry.hidden = true;
       updateScore();
       card.dispatchEvent(new CustomEvent("quizchange", { bubbles: true }));
@@ -178,6 +198,8 @@
     summary.appendChild(el("p", "quiz-label", "결과"));
     summary.appendChild(summaryTitle);
     summary.appendChild(summaryScore);
+    const review = el("section", "quiz-review");
+    summary.appendChild(review);
     summary.appendChild(restart);
     track.appendChild(summary);
 
@@ -234,6 +256,7 @@
         summaryTitle.textContent =
           n === total ? "모두 맞혔어요! 🎉" : n >= total / 2 ? "잘했어요! 👍" : "다시 도전해 볼까요? 💪";
         summaryScore.textContent = total + "문제 중 " + n + "문제를 맞혔어요.";
+        buildReview();
       }
 
       dotEls.forEach(function (d, i) {
@@ -242,6 +265,60 @@
         d.classList.toggle("is-correct", state === "correct");
         d.classList.toggle("is-wrong", state === "wrong");
       });
+
+      fitHeight();
+    }
+
+    // 결과 화면: 틀린 문제마다 "내가 고른 답 → 왜 틀렸을까 → 정답과 해설"
+    function buildReview() {
+      review.textContent = "";
+      const wrongCards = slideCards.filter(function (c) { return c.dataset.state === "wrong"; });
+      review.hidden = wrongCards.length === 0;
+      if (review.hidden) return;
+
+      review.appendChild(el("h4", "quiz-review-title", "📝 오답 풀이 (" + wrongCards.length + "문제)"));
+
+      wrongCards.forEach(function (c) {
+        const q = c.quiz;
+        const choice = Number(c.dataset.choice);
+        const answer = Number(q["정답"]);
+        const item = el("article", "quiz-review-item");
+
+        item.appendChild(el("p", "quiz-review-q", "문제 " + q["번호"] + ". " + q["문제"]));
+
+        const mine = el("p", "quiz-review-row");
+        mine.appendChild(el("span", "quiz-tag is-wrong", "내가 고른 답"));
+        mine.appendChild(document.createTextNode(optionText(q, choice)));
+        item.appendChild(mine);
+
+        const why = q["오답풀이" + choice];
+        if (why) {
+          const whyRow = el("p", "quiz-review-why");
+          whyRow.appendChild(el("strong", "", "왜 틀렸을까? "));
+          whyRow.appendChild(document.createTextNode(why));
+          item.appendChild(whyRow);
+        }
+
+        const right = el("p", "quiz-review-row");
+        right.appendChild(el("span", "quiz-tag is-correct", "정답"));
+        right.appendChild(document.createTextNode(optionText(q, answer)));
+        item.appendChild(right);
+
+        if (q["해설"]) item.appendChild(el("p", "quiz-review-explain", q["해설"]));
+
+        review.appendChild(item);
+      });
+    }
+
+    // 슬라이드 창의 높이를 지금 보이는 슬라이드에 맞춥니다
+    // (긴 결과 화면 때문에 문제 슬라이드에 빈 공간이 생기지 않게)
+    function fitHeight() {
+      const h = slides[index].offsetHeight;
+      if (h) viewport.style.height = h + "px";
+    }
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(fitHeight);
+      slides.forEach(function (s) { ro.observe(s); });
     }
 
     function go(newIndex) {
@@ -283,7 +360,7 @@
           .filter(function (q) { return q["세트"] === set; })
           .sort(function (a, b) { return Number(a["번호"]) - Number(b["번호"]); })
           .map(function (q) {
-            const card = buildCard(q);
+            const card = buildCard(q, list.dataset.quizMode !== "slide");
             cards.push(card);
             return card;
           });

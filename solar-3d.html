@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 3D - 과학탐구실</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/solar-3d.css">
+
+  <!-- Three.js 를 인터넷(CDN)에서 불러오는 주소 목록 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="js/sfx.js" defer></script>
+  <script type="module" src="js/solar-3d.js"></script>
+</head>
+<body>
+  <header>
+    <h1><a href="index.html">과학탐구실</a></h1>
+    <nav>
+      <a href="solar-system.html#terrestrial">🪨 지구형 행성</a>
+      <a href="solar-system.html#jovian">🪐 목성형 행성</a>
+      <a href="solar-3d.html" class="is-current" aria-current="page">🌍 태양계 3D</a>
+      <a href="index.html#stars">별과 은하</a>
+      <a href="index.html#explore">우주 탐사</a>
+      <a href="index.html#observe">천체 관측</a>
+    </nav>
+  </header>
+
+  <main class="space-page">
+    <section class="space-stage" id="space-stage" aria-label="3D 태양계">
+
+      <!-- 3D 화면이 들어가는 자리 -->
+      <div class="space-canvas" id="space-canvas"></div>
+
+      <!-- 불러오는 동안 보이는 안내 -->
+      <div class="space-loading" id="space-loading">
+        <p>🌌 3D 우주를 불러오는 중이에요…</p>
+        <p class="space-loading-sub">오래 걸리면 인터넷 연결을 확인해 주세요. (Three.js를 인터넷에서 불러옵니다)</p>
+      </div>
+
+      <!-- 왼쪽 위: 제목과 조작 방법 -->
+      <div class="space-hud space-hud--title">
+        <h2>🌍 태양계 3D</h2>
+        <p>끌기: 회전 · 휠: 확대/축소 · 오른쪽 끌기: 이동<br>천체를 누르면 가까이 날아가요.</p>
+      </div>
+
+      <!-- 오른쪽 위: 조작 패널 -->
+      <div class="space-hud space-controls">
+        <button type="button" class="space-btn" id="space-pause" aria-pressed="false">⏸ 멈춤</button>
+        <label class="space-speed">
+          <span>속도 <strong id="space-speed-text"></strong></span>
+          <input type="range" id="space-speed" min="0" max="5" step="0.1" value="1">
+        </label>
+        <label class="space-check"><input type="checkbox" id="space-orbits" checked> 궤도</label>
+        <label class="space-check"><input type="checkbox" id="space-labels" checked> 이름</label>
+        <button type="button" class="space-btn" id="space-overview">🔭 전체 보기</button>
+      </div>
+
+      <!-- 천체 정보 창 -->
+      <aside class="space-hud space-info" id="space-info" aria-live="polite" hidden>
+        <button type="button" class="modal-close space-info-close" id="space-info-close" aria-label="정보 창 닫기">✕</button>
+        <p class="space-info-kind" id="space-info-kind"></p>
+        <h3 id="space-info-name"></h3>
+        <dl class="space-info-facts" id="space-info-facts"></dl>
+        <p class="space-info-desc" id="space-info-desc"></p>
+      </aside>
+
+      <!-- 아래: 천체 바로 가기 -->
+      <nav class="space-planets" id="space-planets" aria-label="천체 바로 가기"></nav>
+
+      <p class="space-note">※ 크기와 거리는 보기 좋게 줄였어요. 공전 빠르기의 비율은 실제와 같아요.</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 과학탐구실 · 우주과학
+  </footer>
+</body>
+</html>

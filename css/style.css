@@ -346,10 +346,12 @@ th {
 .quiz-viewport {
   overflow: hidden;
   border-radius: var(--radius-card);
+  transition: height 0.3s ease;   /* 높이는 js/quiz.js 가 지금 슬라이드에 맞춤 */
 }
 
 .quiz-track {
   display: flex;
+  align-items: flex-start;
   transition: transform 0.35s ease;
 }
 
@@ -376,6 +378,76 @@ th {
 .quiz-summary-score {
   color: var(--color-text-sub);
   margin-bottom: 0.4rem;
+}
+
+/* 결과 화면의 오답 풀이 */
+.quiz-review {
+  align-self: stretch;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.quiz-review-title {
+  font-size: 1rem;
+  color: var(--color-text);
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.quiz-review-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-wrong);
+  border-radius: var(--radius-button);
+  padding: 0.8rem 0.9rem;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.quiz-review-q {
+  font-weight: bold;
+}
+
+.quiz-review-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quiz-tag {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.quiz-tag.is-wrong   { color: var(--color-wrong); }
+.quiz-tag.is-correct { color: var(--color-correct); }
+
+.quiz-review-why {
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-button);
+  padding: 0.5rem 0.7rem;
+}
+
+.quiz-review-why strong {
+  color: var(--color-wrong);
+}
+
+.quiz-review-explain {
+  color: var(--color-text-sub);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-viewport { transition: none; }
 }
 
 .quiz-nav {
