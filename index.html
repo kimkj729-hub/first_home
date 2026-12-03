@@ -70,38 +70,8 @@
         <span class="quiz-score"></span>
       </div>
 
-      <article class="quiz-card" data-quiz>
-        <p class="quiz-label">문제 1</p>
-        <h3 class="quiz-question">스스로 빛을 내는 천체는 무엇일까요?</h3>
-        <div class="quiz-options">
-          <button type="button" class="quiz-option">행성</button>
-          <button type="button" class="quiz-option" data-correct>별(항성)</button>
-          <button type="button" class="quiz-option">위성</button>
-        </div>
-        <p class="quiz-feedback" hidden>태양 같은 별은 스스로 빛을 내고, 행성과 위성은 별빛을 반사해서 보입니다.</p>
-      </article>
-
-      <article class="quiz-card" data-quiz>
-        <p class="quiz-label">문제 2</p>
-        <h3 class="quiz-question">달은 지구의 무엇일까요?</h3>
-        <div class="quiz-options">
-          <button type="button" class="quiz-option">행성</button>
-          <button type="button" class="quiz-option">항성</button>
-          <button type="button" class="quiz-option" data-correct>위성</button>
-        </div>
-        <p class="quiz-feedback" hidden>달은 지구 주위를 도는 지구의 위성입니다.</p>
-      </article>
-
-      <article class="quiz-card" data-quiz>
-        <p class="quiz-label">문제 3</p>
-        <h3 class="quiz-question">빛이 1년 동안 가는 거리를 무엇이라고 할까요?</h3>
-        <div class="quiz-options">
-          <button type="button" class="quiz-option" data-correct>광년</button>
-          <button type="button" class="quiz-option">천문단위(AU)</button>
-          <button type="button" class="quiz-option">킬로미터</button>
-        </div>
-        <p class="quiz-feedback" hidden>1광년은 약 9조 4600억 km입니다. 광년은 시간이 아니라 거리의 단위예요.</p>
-      </article>
+      <!-- 문제는 data/quiz.csv 의 "home" 세트에서 불러옵니다 -->
+      <div class="quiz-list" data-quiz-set="home"></div>
     </aside>
   </div>
 

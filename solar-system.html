@@ -9,6 +9,7 @@
   <script src="js/tabs.js" defer></script>
   <script src="js/quiz.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/sfx.js" defer></script>
 </head>
 <body>
   <header>
@@ -40,8 +41,8 @@
       <!-- 탭 1: 지구형 행성 (2·2·1) -->
       <section class="tab-panel" id="terrestrial" aria-label="지구형 행성">
         <div class="grid-221">
-          <!-- 클릭하면 태양계 문제 팝업이 열립니다 -->
-          <article class="card card--solar card--clickable" data-modal-open="solar-quiz">
+          <!-- 클릭하면 효과음과 함께 태양계 문제 팝업이 열립니다 -->
+          <article class="card card--solar card--clickable" data-modal-open="solar-quiz" data-sfx="warp">
             <h3>수성</h3>
             <p>태양에 가장 가깝고 가장 작은 행성입니다. 대기가 거의 없어 낮과 밤의 온도 차가 매우 큽니다.</p>
             <p class="card-hint">🧩 눌러서 태양계 문제 풀기</p>
@@ -162,49 +163,8 @@
     </div>
     <div class="modal-body">
 
-      <article class="quiz-card" data-quiz>
-        <p class="quiz-label">문제 1</p>
-        <h3 class="quiz-question">태양에서 가장 가까운 행성은?</h3>
-        <div class="quiz-options">
-          <button type="button" class="quiz-option">금성</button>
-          <button type="button" class="quiz-option" data-correct>수성</button>
-          <button type="button" class="quiz-option">화성</button>
-        </div>
-        <p class="quiz-feedback" hidden>수성은 태양에서 약 0.39 AU 떨어져 있어 가장 가깝습니다.</p>
-      </article>
-
-      <article class="quiz-card" data-quiz>
-        <p class="quiz-label">문제 2</p>
-        <h3 class="quiz-question">태양계에서 가장 큰 행성은?</h3>
-        <div class="quiz-options">
-          <button type="button" class="quiz-option">토성</button>
-          <button type="button" class="quiz-option">해왕성</button>
-          <button type="button" class="quiz-option" data-correct>목성</button>
-        </div>
-        <p class="quiz-feedback" hidden>목성의 지름은 약 14만 3천 km로, 지구의 약 11배입니다.</p>
-      </article>
-
-      <article class="quiz-card" data-quiz>
-        <p class="quiz-label">문제 3</p>
-        <h3 class="quiz-question">다음 중 지구형 행성이 <u>아닌</u> 것은?</h3>
-        <div class="quiz-options">
-          <button type="button" class="quiz-option">화성</button>
-          <button type="button" class="quiz-option" data-correct>천왕성</button>
-          <button type="button" class="quiz-option">금성</button>
-        </div>
-        <p class="quiz-feedback" hidden>천왕성은 기체로 이루어진 목성형 행성입니다.</p>
-      </article>
-
-      <article class="quiz-card" data-quiz>
-        <p class="quiz-label">문제 4</p>
-        <h3 class="quiz-question">금성이 수성보다 더 뜨거운 까닭은?</h3>
-        <div class="quiz-options">
-          <button type="button" class="quiz-option">태양에 더 가까워서</button>
-          <button type="button" class="quiz-option" data-correct>두꺼운 대기의 온실 효과 때문에</button>
-          <button type="button" class="quiz-option">스스로 빛을 내서</button>
-        </div>
-        <p class="quiz-feedback" hidden>금성은 두꺼운 이산화 탄소 대기가 열을 가두어 약 460℃까지 올라갑니다.</p>
-      </article>
+      <!-- 문제는 data/quiz.csv 의 "solar" 세트에서 불러옵니다 (슬라이드형) -->
+      <div class="quiz-list" data-quiz-set="solar" data-quiz-mode="slide"></div>
     </div>
   </dialog>
 

@@ -1,0 +1,553 @@
+/* =========================================
+   과학1 공통 스타일 — 우주 (블랙 테마)
+   기준 문서: 스타일.md
+   ========================================= */
+
+/* ---------- 색상·값 변수 ---------- */
+:root {
+  /* 기본 색상 (블랙) */
+  --color-bg: #05060a;          /* 페이지 배경: 깊은 우주 */
+  --color-surface: #10131b;     /* 카드 배경 */
+  --color-surface-2: #181c27;   /* 카드 안 강조 영역, 표 머리 */
+  --color-border: #232838;      /* 테두리·구분선 */
+  --color-header: #000000;      /* 헤더·꼬리말 */
+  --color-text: #e6e8ef;        /* 본문 글자 */
+  --color-text-sub: #9aa1b2;    /* 보조 글자 */
+
+  /* 포인트 색상 */
+  --color-main: #8ab4ff;        /* 별빛 파랑: 제목, 링크, 선택 표시 */
+  --color-main-dark: #0b1026;   /* 히어로 그라데이션 끝 */
+
+  /* 주제별 포인트 색상 */
+  --color-solar: #fbbf24;       /* 태양계: 태양빛 노랑 */
+  --color-stars: #a78bfa;       /* 별과 은하: 성운 보라 */
+  --color-explore: #22d3ee;     /* 우주 탐사: 청록 */
+  --color-observe: #f472b6;     /* 천체 관측: 분홍 */
+
+  /* 문제 카드 */
+  --color-correct: #4ade80;
+  --color-wrong: #f87171;
+
+  /* 레이아웃 */
+  --content-width: 1000px;
+  --space: 2rem;
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --shadow-card: 0 0 0 1px var(--color-border), 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 기본 ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+a {
+  color: var(--color-main);
+}
+
+/* ---------- 헤더 ---------- */
+header {
+  background: var(--color-header);
+  color: var(--color-text);
+  padding: 1.2rem var(--space);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+}
+
+header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav a {
+  color: var(--color-text-sub);
+  text-decoration: none;
+  margin-left: 1.2rem;
+}
+
+nav a:hover {
+  color: var(--color-main);
+}
+
+/* 지금 보고 있는 탭과 연결된 메뉴 (js/tabs.js 가 붙임) */
+nav a.is-current {
+  color: var(--color-main);
+  font-weight: bold;
+  border-bottom: 2px solid var(--color-main);
+  padding-bottom: 0.2rem;
+}
+
+/* ---------- 히어로 (별이 뿌려진 우주 배경) ---------- */
+.hero {
+  text-align: center;
+  padding: 4.5rem var(--space);
+  background:
+    radial-gradient(1px 1px at 10% 20%, #ffffff, transparent),
+    radial-gradient(1px 1px at 25% 70%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 35%, #ffffff, transparent),
+    radial-gradient(1px 1px at 55% 80%, #ffffff, transparent),
+    radial-gradient(1px 1px at 68% 15%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 80% 55%, #ffffff, transparent),
+    radial-gradient(1px 1px at 90% 30%, #ffffff, transparent),
+    radial-gradient(1px 1px at 15% 90%, #ffffff, transparent),
+    radial-gradient(ellipse at 70% 120%, rgba(138, 180, 255, 0.25), transparent 60%),
+    linear-gradient(180deg, #000000, var(--color-main-dark));
+}
+
+.hero h2 {
+  font-size: 2.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.hero p {
+  color: var(--color-text-sub);
+}
+
+/* ---------- 본문 ---------- */
+main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space);
+}
+
+/* ---------- 카드 ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  color: var(--color-main);
+}
+
+.card ul {
+  padding-left: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+/* 주제 포인트 색 (카드 윗선 + 제목) */
+.card--solar   { border-top: 3px solid var(--color-solar); }
+.card--stars   { border-top: 3px solid var(--color-stars); }
+.card--explore { border-top: 3px solid var(--color-explore); }
+.card--observe { border-top: 3px solid var(--color-observe); }
+
+.card--solar h3   { color: var(--color-solar); }
+.card--stars h3   { color: var(--color-stars); }
+.card--explore h3 { color: var(--color-explore); }
+.card--observe h3 { color: var(--color-observe); }
+
+/* ---------- 탭 내비게이션 (js/tabs.js 와 함께 사용) ---------- */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.tab {
+  font: inherit;
+  font-weight: bold;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.7rem 1.2rem;
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab.is-active {
+  color: var(--color-main);
+  border-bottom-color: var(--color-main);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  color: var(--color-text);
+  margin: 2rem 0 1rem;
+}
+
+/* ---------- 표 ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 0.8rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: var(--color-surface-2);
+  color: var(--color-main);
+}
+
+/* ---------- 버튼 ---------- */
+.button {
+  display: inline-block;
+  background: var(--color-main);
+  color: #05060a;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-button);
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.15);
+}
+
+/* ---------- 문제 카드 (js/quiz.js 와 함께 사용) ---------- */
+.quiz-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border-left: 3px solid var(--color-main);
+  padding: 1.2rem;
+}
+
+.quiz-label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--color-main);
+  letter-spacing: 0.05em;
+}
+
+.quiz-question {
+  font-size: 1rem;
+  margin: 0.3rem 0 0.8rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.quiz-option {
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.quiz-mark {
+  flex: none;
+  color: var(--color-main);
+  font-weight: bold;
+}
+
+.quiz-option.is-correct .quiz-mark { color: var(--color-correct); }
+.quiz-option.is-wrong .quiz-mark   { color: var(--color-wrong); }
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--color-main);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option.is-correct {
+  border-color: var(--color-correct);
+  color: var(--color-correct);
+}
+
+.quiz-option.is-wrong {
+  border-color: var(--color-wrong);
+  color: var(--color-wrong);
+}
+
+.quiz-feedback {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--color-text-sub);
+}
+
+.quiz-feedback strong.is-correct { color: var(--color-correct); }
+.quiz-feedback strong.is-wrong   { color: var(--color-wrong); }
+
+.quiz-retry {
+  font: inherit;
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+  background: none;
+  border: none;
+  color: var(--color-main);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- 슬라이드형 문제 (data-quiz-mode="slide") ---------- */
+.quiz-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.quiz-track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+
+.quiz-track > * {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.quiz-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6rem;
+  min-height: 220px;
+}
+
+.quiz-summary-title {
+  font-size: 1.4rem;
+  color: var(--color-main);
+}
+
+.quiz-summary-score {
+  color: var(--color-text-sub);
+  margin-bottom: 0.4rem;
+}
+
+.quiz-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.quiz-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.quiz-dots {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.quiz-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.quiz-dot.is-correct { background: var(--color-correct); }
+.quiz-dot.is-wrong   { background: var(--color-wrong); }
+
+.quiz-dot.is-current {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 2px var(--color-main);
+}
+
+.quiz-progress-text {
+  font-size: 0.8rem;
+  color: var(--color-text-sub);
+}
+
+.button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.button--ghost {
+  background: none;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-track { transition: none; }
+}
+
+.quiz-error {
+  font-size: 0.9rem;
+  color: var(--color-wrong);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-wrong);
+  border-radius: var(--radius-card);
+  padding: 1rem;
+}
+
+.quiz-score {
+  font-size: 0.9rem;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 클릭할 수 있는 카드 (팝업 열기) ---------- */
+.card--clickable {
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card--clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px var(--color-solar), 0 10px 28px rgba(251, 191, 36, 0.15);
+}
+
+.card--clickable:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 3px;
+}
+
+.card-hint {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-main);
+}
+
+/* ---------- 가운데 팝업 (js/modal.js 와 함께 사용) ---------- */
+.modal {
+  margin: auto;                 /* 화면 가운데 (맨 위 * { margin: 0 } 을 되돌림) */
+  width: min(520px, 92vw);
+  max-height: 85vh;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-border), 0 20px 60px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(2px);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-header h2 {
+  font-size: 1.15rem;
+  margin-right: auto;
+}
+
+.modal-close {
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  background: none;
+  border: none;
+  color: var(--color-text-sub);
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--color-text);
+  background: var(--color-surface-2);
+}
+
+.modal-body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+/* 팝업 안 문제 카드는 한 단계 밝게 */
+.modal .quiz-card {
+  background: var(--color-surface-2);
+  box-shadow: none;
+}
+
+.modal .quiz-option {
+  background: var(--color-surface);
+}
+
+/* ---------- 꼬리말 ---------- */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--color-header);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-sub);
+  font-size: 0.9rem;
+}
