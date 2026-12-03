@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과학1 - 우주과학</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <script src="js/quiz.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1><a href="index.html">과학1</a></h1>
+    <nav>
+      <a href="solar-system.html#terrestrial">🪨 지구형 행성</a>
+      <a href="solar-system.html#jovian">🪐 목성형 행성</a>
+      <a href="index.html#stars">별과 은하</a>
+      <a href="index.html#explore">우주 탐사</a>
+      <a href="index.html#observe">천체 관측</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>🌌 우주과학의 세계로</h2>
+    <p>태양계부터 머나먼 은하까지, 우주를 함께 탐험해 봅시다.</p>
+  </section>
+
+  <!-- 오른쪽 사이드바 레이아웃: [ 본문 | 문제 카드 ] -->
+  <div class="layout-sidebar">
+
+    <!-- 본문 -->
+    <main>
+      <div class="grid-221">
+        <section class="card card--solar" id="solar">
+          <h3>☀️ 태양계</h3>
+          <p>태양과 8개의 행성, 그리고 작은 천체들을 알아봅니다.</p>
+          <p><a class="button" href="solar-system.html">태양계 알아보기</a></p>
+        </section>
+
+        <section class="card card--stars" id="stars">
+          <h3>✨ 별과 은하</h3>
+          <p>스스로 빛을 내는 별과, 수많은 별이 모인 은하를 탐구합니다.</p>
+        </section>
+
+        <section class="card card--explore" id="explore">
+          <h3>🚀 우주 탐사</h3>
+          <p>탐사선과 우주 망원경으로 우주를 어떻게 조사하는지 살펴봅니다.</p>
+        </section>
+
+        <section class="card card--observe" id="observe">
+          <h3>🔭 천체 관측</h3>
+          <p>망원경과 별자리로 밤하늘을 관찰하는 방법을 배웁니다.</p>
+        </section>
+
+        <section class="card wide">
+          <h3>🧭 우주의 거리 단위</h3>
+          <p>우주는 너무 넓어서 km로 나타내기 어렵습니다. 그래서 특별한 단위를 씁니다.</p>
+          <ul>
+            <li><strong>1 AU (천문단위)</strong>: 태양과 지구 사이의 평균 거리, 약 1억 5천만 km</li>
+            <li><strong>1 광년</strong>: 빛이 1년 동안 가는 거리, 약 9조 4600억 km</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <!-- 오른쪽 사이드바: 문제 카드 -->
+    <aside class="sidebar" aria-label="문제">
+      <div class="sidebar-header">
+        <h2>🧩 오늘의 문제</h2>
+        <span class="quiz-score"></span>
+      </div>
+
+      <article class="quiz-card" data-quiz>
+        <p class="quiz-label">문제 1</p>
+        <h3 class="quiz-question">스스로 빛을 내는 천체는 무엇일까요?</h3>
+        <div class="quiz-options">
+          <button type="button" class="quiz-option">행성</button>
+          <button type="button" class="quiz-option" data-correct>별(항성)</button>
+          <button type="button" class="quiz-option">위성</button>
+        </div>
+        <p class="quiz-feedback" hidden>태양 같은 별은 스스로 빛을 내고, 행성과 위성은 별빛을 반사해서 보입니다.</p>
+      </article>
+
+      <article class="quiz-card" data-quiz>
+        <p class="quiz-label">문제 2</p>
+        <h3 class="quiz-question">달은 지구의 무엇일까요?</h3>
+        <div class="quiz-options">
+          <button type="button" class="quiz-option">행성</button>
+          <button type="button" class="quiz-option">항성</button>
+          <button type="button" class="quiz-option" data-correct>위성</button>
+        </div>
+        <p class="quiz-feedback" hidden>달은 지구 주위를 도는 지구의 위성입니다.</p>
+      </article>
+
+      <article class="quiz-card" data-quiz>
+        <p class="quiz-label">문제 3</p>
+        <h3 class="quiz-question">빛이 1년 동안 가는 거리를 무엇이라고 할까요?</h3>
+        <div class="quiz-options">
+          <button type="button" class="quiz-option" data-correct>광년</button>
+          <button type="button" class="quiz-option">천문단위(AU)</button>
+          <button type="button" class="quiz-option">킬로미터</button>
+        </div>
+        <p class="quiz-feedback" hidden>1광년은 약 9조 4600억 km입니다. 광년은 시간이 아니라 거리의 단위예요.</p>
+      </article>
+    </aside>
+  </div>
+
+  <footer>
+    &copy; 2026 과학1 · 우주과학
+  </footer>
+</body>
+</html>
